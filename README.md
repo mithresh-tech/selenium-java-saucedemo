@@ -26,3 +26,6 @@ End-to-end UI test automation framework for the SauceDemo e-commerce web applica
 2. Clone this repository
 3. Run: `mvn clean test`
 4. Open `test-output/ExtentReport.html` in a browser to view the report
+
+## Test Report
+![Extent Report](screenshots/ExtentReportManager.png)
