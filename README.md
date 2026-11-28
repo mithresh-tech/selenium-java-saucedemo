@@ -1,3 +1,4 @@
+![Selenium Tests](https://github.com/mithresh-tech/selenium-java-saucedemo/actions/workflows/tests.yml/badge.svg)
 # SauceDemo Test Automation Framework
 
 End-to-end UI test automation framework for the SauceDemo e-commerce web application, built with Java, Selenium WebDriver and TestNG using the Page Object Model.
