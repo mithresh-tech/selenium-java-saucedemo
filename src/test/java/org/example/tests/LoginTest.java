@@ -3,6 +3,7 @@ package org.example.tests;
 import org.example.pages.LoginPage;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.example.utils.DriverFactory;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -16,7 +17,7 @@ public class LoginTest {
     // 2. Runs BEFORE every test method — opens a fresh browser
     @BeforeMethod
     public void setUp() {
-        driver = new ChromeDriver();
+        driver =  DriverFactory.createDriver();
         driver.manage().window().maximize();
         driver.get("https://www.saucedemo.com");
     }

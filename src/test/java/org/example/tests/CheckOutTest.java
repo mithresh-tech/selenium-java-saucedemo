@@ -1,15 +1,15 @@
 package org.example.tests;
 
-import org.example.pages.*;
+import org.example.pages.CartPage;
+import org.example.pages.CheckOutPage;
+import org.example.pages.LoginPage;
+import org.example.pages.ProductsPage;
+import org.example.utils.DriverFactory;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-import org.openqa.selenium.chrome.ChromeOptions;
-import java.util.HashMap;
-import java.util.Map;
 
 public class CheckOutTest {
 
@@ -17,15 +17,7 @@ public class CheckOutTest {
 
     @BeforeMethod
     public void setUp() {
-        ChromeOptions options = new ChromeOptions();
-        Map<String, Object> prefs = new HashMap<>();
-        prefs.put("credentials_enable_service", false);
-        prefs.put("profile.password_manager_enabled", false);
-        prefs.put("profile.password_manager_leak_detection", false);
-        options.setExperimentalOption("prefs", prefs);
-        options.addArguments("--incognito");
-
-        driver = new ChromeDriver(options);
+        driver = DriverFactory.createDriver();
         driver.manage().window().maximize();
         driver.get("https://www.saucedemo.com");
 
@@ -42,21 +34,19 @@ public class CheckOutTest {
         CartPage cartPage = new CartPage(driver);
         cartPage.clickCheckout();
 
-        CheckOutPage CheckOutPage = new CheckOutPage(driver);
-        CheckOutPage.fillInfo("Mithreshwaran", "V", "625001");
-        CheckOutPage.clickContinue();
+        CheckOutPage checkoutPage = new CheckOutPage(driver);
+        checkoutPage.fillInfo("Mithreshwaran", "R", "625001");
+        checkoutPage.clickContinue();
 
-        // Judge 1: verify the math is correct (item total + tax = total)
-        double itemTotal = CheckOutPage.getItemTotal();
-        double tax = CheckOutPage.getTax();
-        double total = CheckOutPage.getTotal();
+        double itemTotal = checkoutPage.getItemTotal();
+        double tax = checkoutPage.getTax();
+        double total = checkoutPage.getTotal();
         Assert.assertEquals(total, itemTotal + tax, 0.01,
                 "Total did not equal item total + tax");
 
-        CheckOutPage.clickFinish();
+        checkoutPage.clickFinish();
 
-        // Judge 2: verify order confirmation shown
-        String confirmationMsg = CheckOutPage.getCompleteMessage();
+        String confirmationMsg = checkoutPage.getCompleteMessage();
         Assert.assertEquals(confirmationMsg, "Thank you for your order!");
     }
 
@@ -66,7 +56,7 @@ public class CheckOutTest {
         cartPage.clickCheckout();
 
         CheckOutPage checkoutPage = new CheckOutPage(driver);
-        checkoutPage.clickContinue(); // clicking continue with empty fields
+        checkoutPage.clickContinue();
 
         String error = checkoutPage.getErrorMessage();
         Assert.assertTrue(error.contains("First Name is required"),
